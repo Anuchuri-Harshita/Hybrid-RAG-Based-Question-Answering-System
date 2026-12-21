@@ -91,7 +91,7 @@ if __name__ == "__main__":
         "BM25 is an algorithm used for keyword-based information retrieval."
     ]
 
-    query = "How can I build REST APIs using Java?"
+    query = "What is BM25 used for?"
 
     results = hybrid_search(
         query,
