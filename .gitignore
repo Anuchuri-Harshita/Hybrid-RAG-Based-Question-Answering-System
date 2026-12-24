@@ -1,1 +1,18 @@
+# Virtual environments
+venv/
+**/venv/
+
+# API keys
+.env
+**/.env
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
 /intelligent-document-assistant/backend/venv/
+# Uploaded PDF documents
+/intelligent-document-assistant/backend/uploads/
