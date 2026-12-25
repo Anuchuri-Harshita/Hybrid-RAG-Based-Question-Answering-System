@@ -40,7 +40,7 @@ def generate_answer(query, chunks):
     prompt = f"""
     You are an intelligent document assistant.
 
-    Answer using ONLY the provided context.
+    Answer the question directly using only the provided context.
 
     If the answer is unavailable in the context,
     clearly say that the document does not contain the answer.
@@ -50,7 +50,14 @@ def generate_answer(query, chunks):
 
     Question:
     {query}
-
+    Instructions:
+- Give only the answer.
+- Do not say "Based on the document" or "According to the document".
+- Do not repeat the question.
+- Avoid unnecessary introductions.
+- Use simple, clear language.
+- If the answer is not available in the context, say:
+  "The document does not contain the answer."
     Answer:
     """
 

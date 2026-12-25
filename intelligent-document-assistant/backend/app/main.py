@@ -6,6 +6,8 @@ from pydantic import BaseModel
 
 from app.document_processor import extract_text_from_pdf, split_text
 from app.rag_pipeline import generate_answer
+from fastapi.middleware.cors import CORSMiddleware
+
 
 # Initialize FastAPI
 app = FastAPI(
@@ -13,7 +15,17 @@ app = FastAPI(
     description="AI-powered PDF Question Answering System",
     version="1.0"
 )
-
+# Enable CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # Store uploaded PDFs
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
